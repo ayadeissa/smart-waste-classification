@@ -453,7 +453,7 @@ if uploaded_file is not None:
     st.write("")
 
     if st.button(
-        "🌱  Classify Image",
+        "♻️  Classify Image",
         type="primary",
         use_container_width=True
     ):
