@@ -14,7 +14,7 @@ from tensorflow.keras.models import load_model
 
 st.set_page_config(
     page_title="Smart Waste Classification",
-    page_icon="🌿",
+    page_icon="♻️",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
@@ -449,7 +449,7 @@ st.markdown(
 <div class="hero">
 
 <div class="hero-badge">
-        🌿 Sustainable AI
+        ♻️ Sustainable AI
 </div>
 
 <h1 class="hero-title">
@@ -561,7 +561,7 @@ if uploaded_file is not None:
 <div class="result-card">
 
 <div class="result-label">
-        🌿 PREDICTED WASTE CATEGORY
+        ♻️ PREDICTED WASTE CATEGORY
 </div>
 
 <div class="result-name">
@@ -649,7 +649,7 @@ st.markdown(
     dedent("""
 <div class="footer">
 
-    🌿 Powered by <span>MobileNetV2</span>
+    ♻️ Powered by <span>MobileNetV2</span>
 
 <br>
 
