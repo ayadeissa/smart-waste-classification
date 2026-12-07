@@ -319,7 +319,7 @@ button[title*="Copy"] {
 }
 /* Move probability section to the right */
 [data-testid="stProgress"] {
-    margin-left: 20px !important;
+    margin-left: 40px !important;
 }
 </style>
 """,
