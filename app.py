@@ -717,7 +717,7 @@ st.markdown(
 
     🌿 Powered by <span>MobileNetV2</span>
 
-    <br>
+<br>
 
     Smart Waste Classification ·
     Six waste categories
