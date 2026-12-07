@@ -531,20 +531,20 @@ st.markdown(
     """
 <div class="hero">
 
-    <div class="hero-badge">
+<div class="hero-badge">
         🌿 Sustainable AI
-    </div>
+</div>
 
-    <h1 class="hero-title">
+<h1 class="hero-title">
         Smart Waste<br>
         <span>Classification</span>
-    </h1>
+</h1>
 
-    <p class="hero-description">
+<p class="hero-description">
         A smarter way to identify waste.
         Upload an image and let artificial intelligence
         help create a cleaner, greener planet.
-    </p>
+</p>
 
 </div>
 """,
