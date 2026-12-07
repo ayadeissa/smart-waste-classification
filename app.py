@@ -317,9 +317,6 @@ button[aria-label*="Copy"],
 button[title*="Copy"] {
     display: none !important;
 }
-[data-testid="stProgress"] [data-testid="stProgressBarLabel"] {
-    transform: translateX(100px) !important;
-}
 </style>
 """,
     unsafe_allow_html=True
