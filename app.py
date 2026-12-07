@@ -77,4 +77,4 @@ if uploaded_file is not None:
                 st.exception(error)
 
 st.divider()
-st.caption("Deep Learning project • MobileNetV2 • 6 waste categories")
+st.caption("6 waste categories")
