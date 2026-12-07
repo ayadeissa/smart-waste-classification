@@ -506,13 +506,13 @@ if uploaded_file is not None:
                     f"""
 <div class="result-card">
 
-    <div class="result-label">
+<div class="result-label">
         🌿 PREDICTED WASTE CATEGORY
-    </div>
+</div>
 
-    <div class="result-name">
+<div class="result-name">
         {predicted_class.capitalize()}
-    </div>
+</div>
 
 </div>
 """,
