@@ -13,7 +13,7 @@ from tensorflow.keras.models import load_model
 # =====================================================
 
 st.set_page_config(
-    page_title="Smart Waste Classification",
+    page_title="Smart Waste  Classification",
     page_icon="♻️",
     layout="centered",
     initial_sidebar_state="collapsed"
