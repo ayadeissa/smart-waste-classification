@@ -13,12 +13,32 @@ from tensorflow.keras.models import load_model
 # =====================================================
 
 st.set_page_config(
-    page_title="Smart Waste   Classification",
+    page_title="Smart Waste Classification",
     page_icon="♻️",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
+st.markdown("""
+<style>
+.main-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #2ECC71;
+    margin-bottom: 25px;
+}
 
+.main-title span {
+    display: block;
+}
+</style>
+
+<div class="main-title">
+    <span>Smart Waste</span>
+    <span>Classification</span>
+</div>
+""", unsafe_allow_html=True)
 
 # =====================================================
 # FOREST GREEN THEME + ANIMATIONS
