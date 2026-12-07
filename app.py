@@ -426,12 +426,10 @@ if uploaded_file is not None:
 # FOOTER
 # =========================
 
-st.markdown(
-    """
-    <div class="footer-note">
-        MobileNetV2 · 6 waste categories ·
-        Made for a greener world
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="hero">
+<div class="eyebrow">♻️ Sustainable AI</div>
+<h1>Smart Waste<br><span>Classification</span></h1>
+<p>Upload a waste image and let AI identify its category for a cleaner planet.</p>
+</div>
+""", unsafe_allow_html=True)
