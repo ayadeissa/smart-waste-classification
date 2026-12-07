@@ -6,225 +6,459 @@ import streamlit as st
 from PIL import Image
 from tensorflow.keras.models import load_model
 
+
+# =====================================================
+# PAGE CONFIG
+# =====================================================
+
 st.set_page_config(
     page_title="Smart Waste Classification",
-    page_icon="♻️",
-    layout="centered"
+    page_icon="🌿",
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
-# =========================
-# MINIMAL UI + ANIMATIONS
-# =========================
 
-st.markdown("""
+# =====================================================
+# FOREST GREEN THEME + ANIMATIONS
+# =====================================================
+
+st.markdown(
+    """
 <style>
+
+/* ---------- COLORS ---------- */
+
 :root {
-    --sage: #6f927d;
-    --sage-dark: #456b55;
-    --sage-soft: #e8f0e9;
-    --ink: #25332b;
-    --muted: #718076;
-    --paper: #f7faf7;
+    --forest: #174D35;
+    --forest-dark: #103824;
+    --forest-light: #2F704B;
+    --leaf: #78A878;
+    --sage: #E5EFE3;
+    --cream: #F7F9F4;
+    --white: #FFFFFF;
+    --text: #24392B;
+    --muted: #718071;
+    --border: #D8E5D5;
 }
+
+
+/* ---------- BACKGROUND ---------- */
 
 .stApp {
     background:
         radial-gradient(
-            ellipse at 8% 0%,
-            rgba(216,233,219,.48),
-            transparent 38%
+            circle at 10% 5%,
+            rgba(120, 168, 120, 0.15),
+            transparent 30%
         ),
-        var(--paper);
-    color: var(--ink);
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(47, 112, 75, 0.08),
+            transparent 35%
+        ),
+        var(--cream) !important;
+
+    color: var(--text) !important;
 }
 
+
+/* ---------- MAIN LAYOUT ---------- */
+
 [data-testid="stHeader"] {
-    background: transparent;
+    background: transparent !important;
 }
 
 .block-container {
-    max-width: 900px;
-    padding-top: 2.4rem;
-    padding-bottom: 3rem;
+    max-width: 850px;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
 }
 
-/* Smooth entrance animation */
-@keyframes softRise {
-    from {
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeUp {
+    0% {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(18px);
     }
-    to {
+
+    100% {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Hero section */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes leafFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(47, 112, 75, 0.04);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(47, 112, 75, 0.08);
+    }
+}
+
+
+/* ---------- HERO ---------- */
+
 .hero {
     text-align: center;
-    padding: .6rem 0 1.5rem;
-    animation: softRise .7s ease-out both;
+    padding: 1.2rem 0 2rem;
+    animation: fadeUp 0.8s ease-out both;
 }
 
-.hero .eyebrow {
-    display: inline-block;
-    background: var(--sage-soft);
-    color: var(--sage-dark);
-    border: 1px solid #d6e4d8;
-    border-radius: 999px;
-    padding: .32rem .8rem;
-    font-size: .82rem;
-    letter-spacing: .03em;
-    margin-bottom: .85rem;
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #E5EFE3;
+    color: #174D35;
+
+    border: 1px solid #D1E2CE;
+    border-radius: 50px;
+
+    padding: 9px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 22px;
+
+    animation: leafFloat 4s ease-in-out infinite;
 }
 
-.hero h1 {
-    color: var(--ink);
-    font-size: clamp(2rem, 5vw, 3rem);
+.hero-title {
+    color: #174D35;
+
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+
+    margin: 0;
+}
+
+.hero-title span {
+    color: #78A878;
+}
+
+.hero-description {
+    color: #718071;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    max-width: 520px;
+    margin: 18px auto 0;
+}
+
+
+/* ---------- SECTION LABELS ---------- */
+
+.section-label {
+    color: #174D35;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: -.04em;
-    line-height: 1.12;
-    margin: 0 0 .65rem;
+
+    margin-bottom: 12px;
 }
 
-.hero h1 span {
-    color: var(--sage-dark);
-}
 
-.hero p {
-    color: var(--muted);
-    font-size: 1.02rem;
-    margin: 0 auto;
-    max-width: 570px;
-}
+/* ---------- UPLOADER ---------- */
 
-/* Upload box */
 [data-testid="stFileUploader"] {
-    background: rgba(232,240,233,.48);
-    border: 1px solid #d8e5da;
-    border-radius: 18px;
-    padding: 1rem;
+    background: #FFFFFF !important;
+
+    border: 1px solid #D8E5D5 !important;
+    border-radius: 18px !important;
+
+    padding: 15px !important;
+
+    animation: fadeUp 0.8s ease-out both;
+
     transition:
-        border-color .25s ease,
-        background .25s ease,
-        transform .25s ease;
-    animation: softRise .85s ease-out both;
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 [data-testid="stFileUploader"]:hover {
-    border-color: #9bb7a2;
-    background: rgba(232,240,233,.72);
+    border-color: #78A878 !important;
+
     transform: translateY(-2px);
+
+    box-shadow: 0 8px 24px rgba(23, 77, 53, 0.06);
 }
 
-/* Button */
+[data-testid="stFileUploader"] label {
+    color: #174D35 !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stFileUploader"] section {
+    background: #F7F9F4 !important;
+
+    border: 1px dashed #B8CEB5 !important;
+    border-radius: 13px !important;
+}
+
+[data-testid="stFileUploader"] section:hover {
+    background: #EEF5EB !important;
+}
+
+[data-testid="stFileUploader"] button {
+    background: #E5EFE3 !important;
+
+    color: #174D35 !important;
+
+    border: 1px solid #D1E2CE !important;
+    border-radius: 10px !important;
+
+    transition: all 0.25s ease !important;
+}
+
+[data-testid="stFileUploader"] button:hover {
+    background: #D5E6D2 !important;
+
+    border-color: #78A878 !important;
+}
+
+[data-testid="stFileUploader"] small {
+    color: #718071 !important;
+}
+
+
+/* ---------- IMAGE PREVIEW ---------- */
+
+[data-testid="stImage"] {
+    animation: fadeIn 0.6s ease-out both;
+}
+
+[data-testid="stImage"] img {
+    border-radius: 16px;
+}
+
+
+/* ---------- BUTTON ---------- */
+
 .stButton > button {
-    background: var(--sage-dark);
-    color: white;
-    border: 1px solid var(--sage-dark);
-    border-radius: 12px;
-    padding: .62rem 1.1rem;
-    font-weight: 600;
+    background: #174D35 !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid #174D35 !important;
+    border-radius: 12px !important;
+
+    font-weight: 600 !important;
+
+    padding: 12px 18px !important;
+
     transition:
-        background .2s ease,
-        transform .2s ease,
-        box-shadow .2s ease;
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease !important;
 }
 
 .stButton > button:hover {
-    background: #355640;
-    border-color: #355640;
-    transform: translateY(-1px);
-    box-shadow: 0 5px 14px rgba(69,107,85,.16);
-    color: white;
+    background: #2F704B !important;
+
+    border-color: #2F704B !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 16px rgba(23, 77, 53, 0.15);
 }
 
-/* Confidence card */
-[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e0e9e1;
-    border-radius: 14px;
-    padding: .9rem 1rem;
-    animation: softRise .45s ease-out both;
+.stButton > button:active {
+    transform: scale(0.98);
 }
 
-/* Progress bars */
-[data-testid="stProgress"] > div > div {
-    background-color: var(--sage);
-    border-radius: 999px;
-}
 
-/* Prediction result */
+/* ---------- RESULT CARD ---------- */
+
 .result-card {
-    background: white;
-    border: 1px solid #dce8de;
-    border-left: 4px solid var(--sage);
-    border-radius: 14px;
-    padding: 1rem 1.2rem;
-    animation: softRise .5s ease-out both;
-    margin: .5rem 0 1rem;
+    background: #FFFFFF;
+
+    border: 1px solid #D8E5D5;
+    border-left: 5px solid #2F704B;
+
+    border-radius: 16px;
+
+    padding: 22px 24px;
+
+    margin: 18px 0;
+
+    animation: fadeUp 0.6s ease-out both;
+
+    box-shadow: 0 5px 20px rgba(23, 77, 53, 0.04);
 }
 
-.result-card .label {
-    color: var(--muted);
-    font-size: .84rem;
-    margin-bottom: .25rem;
+.result-label {
+    color: #718071;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
 }
 
-.result-card .prediction {
-    color: var(--sage-dark);
-    font-size: 1.55rem;
-    font-weight: 700;
+.result-name {
+    color: #174D35;
+
+    font-size: 28px;
+    font-weight: 800;
+
+    text-transform: capitalize;
 }
 
-/* Footer */
-.footer-note {
-    color: #8a978d;
+
+/* ---------- METRIC ---------- */
+
+[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+
+    border: 1px solid #D8E5D5 !important;
+    border-radius: 14px !important;
+
+    padding: 16px !important;
+
+    animation: fadeUp 0.6s ease-out both;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #718071 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #174D35 !important;
+}
+
+
+/* ---------- PROGRESS ---------- */
+
+[data-testid="stProgress"] {
+    background: #E5EFE3 !important;
+    border-radius: 50px !important;
+}
+
+[data-testid="stProgress"] > div > div {
+    background: linear-gradient(
+        90deg,
+        #78A878,
+        #174D35
+    ) !important;
+
+    border-radius: 50px !important;
+}
+
+
+/* ---------- HEADINGS ---------- */
+
+h1, h2, h3 {
+    color: #174D35 !important;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.footer {
     text-align: center;
-    font-size: .82rem;
-    padding-top: 1.5rem;
+
+    color: #829182;
+
+    font-size: 13px;
+
+    margin-top: 35px;
+    padding: 15px 0;
+
+    animation: fadeIn 1.2s ease-out both;
 }
 
-/* Accessibility: reduce motion when requested */
+.footer span {
+    color: #2F704B;
+    font-weight: 600;
+}
+
+
+/* ---------- ACCESSIBILITY ---------- */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
+
+
+/* ---------- MOBILE ---------- */
+
+@media screen and (max-width: 600px) {
+
+    .block-container {
+        padding-top: 1.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .result-name {
+        font-size: 24px;
+    }
+
+}
+
 </style>
-
-<div class="hero">
-    <div class="eyebrow">♻️ Sustainable AI</div>
-
-    <h1>
-        Smart Waste<br>
-        <span>Classification</span>
-    </h1>
-
-    <p>
-        Upload a waste image and let AI identify
-        its category for a cleaner planet.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True
+)
 
 
-# =========================
+# =====================================================
 # MODEL CONFIGURATION
-# =========================
+# =====================================================
 
 MODEL_PATH = (
-    Path(__file__).parent /
-    "final_waste_classification_model.keras"
+    Path(__file__).parent
+    / "final_waste_classification_model.keras"
 )
 
 CLASS_NAMES_PATH = (
-    Path(__file__).parent /
-    "class_names.json"
+    Path(__file__).parent
+    / "class_names.json"
 )
 
 
@@ -236,15 +470,17 @@ def get_model():
     )
 
 
-# =========================
+# =====================================================
 # IMAGE PREPROCESSING
-# =========================
+# =====================================================
 
 def preprocess_image(
     image,
     target_size=(224, 224)
 ):
+
     image = image.convert("RGB")
+
     image.thumbnail(target_size)
 
     canvas = Image.new(
@@ -254,16 +490,19 @@ def preprocess_image(
     )
 
     x = (
-        target_size[0] -
-        image.width
+        target_size[0]
+        - image.width
     ) // 2
 
     y = (
-        target_size[1] -
-        image.height
+        target_size[1]
+        - image.height
     ) // 2
 
-    canvas.paste(image, (x, y))
+    canvas.paste(
+        image,
+        (x, y)
+    )
 
     return np.asarray(
         canvas,
@@ -271,24 +510,59 @@ def preprocess_image(
     ) / 255.0
 
 
-# =========================
+# =====================================================
 # LOAD CLASS NAMES
-# =========================
+# =====================================================
 
 with open(
     CLASS_NAMES_PATH,
     "r",
     encoding="utf-8"
 ) as f:
+
     class_names = json.load(f)
 
 
-# =========================
-# IMAGE UPLOAD
-# =========================
+# =====================================================
+# HERO SECTION
+# =====================================================
+
+st.markdown(
+    """
+<div class="hero">
+
+    <div class="hero-badge">
+        🌿 Sustainable AI
+    </div>
+
+    <h1 class="hero-title">
+        Smart Waste<br>
+        <span>Classification</span>
+    </h1>
+
+    <p class="hero-description">
+        A smarter way to identify waste.
+        Upload an image and let artificial intelligence
+        help create a cleaner, greener planet.
+    </p>
+
+</div>
+""",
+    unsafe_allow_html=True
+)
+
+
+# =====================================================
+# UPLOAD SECTION
+# =====================================================
+
+st.markdown(
+    '<div class="section-label">Upload your waste image</div>',
+    unsafe_allow_html=True
+)
 
 uploaded_file = st.file_uploader(
-    "Upload an image",
+    label="Choose an image",
     type=[
         "jpg",
         "jpeg",
@@ -299,9 +573,9 @@ uploaded_file = st.file_uploader(
 )
 
 
-# =========================
+# =====================================================
 # CLASSIFICATION
-# =========================
+# =====================================================
 
 if uploaded_file is not None:
 
@@ -309,17 +583,21 @@ if uploaded_file is not None:
 
     st.image(
         image,
-        caption="Your uploaded image",
+        caption="Uploaded image",
         use_container_width=True
     )
 
+    st.write("")
+
     if st.button(
-        "Classify image",
+        "🌱  Classify Image",
         type="primary",
         use_container_width=True
     ):
 
-        with st.spinner("Analyzing image…"):
+        with st.spinner(
+            "Analyzing your image..."
+        ):
 
             try:
 
@@ -339,6 +617,9 @@ if uploaded_file is not None:
                     verbose=0
                 )[0]
 
+
+                # Prediction
+
                 predicted_index = int(
                     np.argmax(probabilities)
                 )
@@ -355,36 +636,39 @@ if uploaded_file is not None:
                     ) * 100
                 )
 
-                # =========================
-                # RESULT CARD
-                # =========================
+
+                # Result
 
                 st.markdown(
                     f"""
-                    <div class="result-card">
-                        <div class="label">
-                            Predicted category
-                        </div>
+<div class="result-card">
 
-                        <div class="prediction">
-                            {predicted_class.capitalize()}
-                        </div>
-                    </div>
-                    """,
+    <div class="result-label">
+        🌿 PREDICTED WASTE CATEGORY
+    </div>
+
+    <div class="result-name">
+        {predicted_class.capitalize()}
+    </div>
+
+</div>
+""",
                     unsafe_allow_html=True
                 )
 
+
+                # Confidence
+
                 st.metric(
-                    "Confidence",
-                    f"{confidence:.2f}%"
+                    label="Model Confidence",
+                    value=f"{confidence:.2f}%"
                 )
 
-                # =========================
-                # CLASS PROBABILITIES
-                # =========================
 
-                st.subheader(
-                    "Class probabilities"
+                # Probability chart
+
+                st.markdown(
+                    "### Classification Probabilities"
                 )
 
                 sorted_indices = np.argsort(
@@ -404,13 +688,14 @@ if uploaded_file is not None:
                     )
 
                     st.write(
-                        f"**{label}** · "
-                        f"{probability * 100:.2f}%"
+                        f"**{label}**"
                     )
 
                     st.progress(
-                        probability
+                        probability,
+                        text=f"{probability * 100:.2f}%"
                     )
+
 
             except Exception as error:
 
@@ -422,14 +707,22 @@ if uploaded_file is not None:
                 st.exception(error)
 
 
-# =========================
+# =====================================================
 # FOOTER
-# =========================
+# =====================================================
 
-st.markdown("""
-<div class="hero">
-<div class="eyebrow">♻️ Sustainable AI</div>
-<h1>Smart Waste<br><span>Classification</span></h1>
-<p>Upload a waste image and let AI identify its category for a cleaner planet.</p>
+st.markdown(
+    """
+<div class="footer">
+
+    🌿 Powered by <span>MobileNetV2</span>
+
+    <br>
+
+    Smart Waste Classification ·
+    Six waste categories
+
 </div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True
+)
