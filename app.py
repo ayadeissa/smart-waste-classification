@@ -578,7 +578,7 @@ st.markdown(
     """
 <div class="footer">
 
-    🌿 Powered by <span>MobileNetV2</span>
+    🌿Computer Vision Project
 
 <br>
 
