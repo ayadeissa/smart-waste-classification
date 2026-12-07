@@ -394,9 +394,7 @@ st.markdown(
     """
 <div class="hero">
 
-<div class="hero-badge">
-        ♻️ Sustainable AI
-</div>
+
 
 <h1 class="hero-title">
         Smart Waste<br>
