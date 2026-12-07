@@ -18,28 +18,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-st.markdown("""
-<style>
-.main-title {
-    width: fit-content;
-    margin: 0 auto 25px auto;
-    font-size: 42px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: #2ECC71;
-    text-align: left;
-}
-
-.main-title span {
-    display: block;
-}
-</style>
-
-<div class="main-title">
-    <span>Smart Waste</span>
-    <span>Classification</span>
-</div>
-""", unsafe_allow_html=True)
 
 # =====================================================
 # FOREST GREEN THEME + ANIMATIONS
