@@ -110,15 +110,25 @@ st.markdown(
     animation: floatLeaf 4s ease-in-out infinite, glowPulse 4s ease-in-out infinite;
 }
 .hero-title {
-    background: linear-gradient(110deg, #F0FFF6 8%, #91E6B8 48%, #35C982 88%);
+    width: fit-content;
+    margin: 0 auto !important;
+    text-align: left !important;
+
+    background: linear-gradient(
+        110deg,
+        #F0FFF6 8%,
+        #91E6B8 48%,
+        #35C982 88%
+    );
+
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent !important;
+
     font-size: clamp(34px, 5.5vw, 54px);
     font-weight: 900;
     line-height: 1.12;
     letter-spacing: -1.8px;
-    margin: 0;
     text-shadow: 0 0 32px rgba(72, 213, 151, 0.08);
 }
 .hero-title span {
