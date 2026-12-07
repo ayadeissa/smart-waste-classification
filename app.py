@@ -21,24 +21,25 @@ st.set_page_config(
 st.markdown("""
 <style>
 .main-title {
-    text-align: center;
+    width: fit-content;
+    margin: 0 auto 25px auto;
     font-size: 42px;
     font-weight: 800;
     line-height: 1.2;
     color: #2ECC71;
-    margin-bottom: 25px;
+    text-align: left;
 }
 
 .main-title span {
     display: block;
 }
 </style>
+
 <div class="main-title">
     <span>Smart Waste</span>
     <span>Classification</span>
 </div>
 """, unsafe_allow_html=True)
-
 
 # =====================================================
 # FOREST GREEN THEME + ANIMATIONS
