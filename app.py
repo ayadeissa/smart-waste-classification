@@ -406,7 +406,7 @@ st.markdown(
 <p class="hero-description">
         A smarter way to identify waste.
         Upload an image and let artificial intelligence
-        help create a cleaner, greener planet.
+        help.
 </p>
 
 </div>
