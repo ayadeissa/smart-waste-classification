@@ -13,7 +13,7 @@ from tensorflow.keras.models import load_model
 
 st.set_page_config(
     page_title="Smart Waste Classification",
-    page_icon="♻️",
+    page_icon="🌿",
     layout="centered",
     initial_sidebar_state="collapsed"
 )
@@ -252,30 +252,10 @@ st.markdown(
     border-radius: 999px !important;
     overflow: hidden;
 }
-/* Fix progress bar width */
-[data-testid="stProgress"] {
-    width: 100% !important;
-    background: #123F2B !important;
+[data-testid="stProgress"] > div > div {
+    background: linear-gradient(90deg, #176B45, #48D597, #B9F8D7) !important;
     border-radius: 999px !important;
-    overflow: hidden !important;
-}
-
-[data-testid="stProgress"] [data-testid="stProgressBar"] {
-    width: 100% !important;
-}
-
-[data-testid="stProgress"] [role="progressbar"] {
-    width: 100% !important;
-}
-
-[data-testid="stProgress"] [role="progressbar"] > div {
-    background: linear-gradient(
-        90deg,
-        #176B45,
-        #48D597,
-        #B9F8D7
-    ) !important;
-    border-radius: 999px !important;
+    box-shadow: 0 0 12px rgba(72, 213, 151, 0.28);
 }
 
 h1, h2, h3, h4 {
@@ -323,19 +303,6 @@ p, label, [data-testid="stMarkdownContainer"] {
     .result-name {
         font-size: 25px;
     }
-}
-/* Hide Streamlit element toolbar */
-[data-testid="stElementToolbar"] {
-    display: none !important;
-    visibility: hidden !important;
-}
-
-/* Hide copy buttons */
-[data-testid="stCopyButton"],
-[data-testid="stCodeCopyButton"],
-button[aria-label*="Copy"],
-button[title*="Copy"] {
-    display: none !important;
 }
 </style>
 """,
@@ -427,7 +394,9 @@ st.markdown(
     """
 <div class="hero">
 
-
+<div class="hero-badge">
+        🌿 Sustainable AI
+</div>
 
 <h1 class="hero-title">
         Smart Waste<br>
@@ -437,7 +406,7 @@ st.markdown(
 <p class="hero-description">
         A smarter way to identify waste.
         Upload an image and let artificial intelligence
-        help.
+        help create a cleaner, greener planet.
 </p>
 
 </div>
@@ -484,7 +453,7 @@ if uploaded_file is not None:
     st.write("")
 
     if st.button(
-        "♻️  Classify Image",
+        "🌱  Classify Image",
         type="primary",
         use_container_width=True
     ):
@@ -537,13 +506,13 @@ if uploaded_file is not None:
                     f"""
 <div class="result-card">
 
-<div class="result-label">
-        ♻️ PREDICTED WASTE CATEGORY
-</div>
+    <div class="result-label">
+        🌿 PREDICTED WASTE CATEGORY
+    </div>
 
-<div class="result-name">
+    <div class="result-name">
         {predicted_class.capitalize()}
-</div>
+    </div>
 
 </div>
 """,
@@ -581,26 +550,31 @@ if uploaded_file is not None:
                         probabilities[index]
                     )
 
-                    st.write(
-                        f"**{label}**"
+                    safe_label = (
+                        label.replace("&", "&amp;")
+                        .replace("<", "&lt;")
+                        .replace(">", "&gt;")
+                        .replace('"', "&quot;")
+                        .replace("'", "&#x27;")
+                    )
+
+                    probability_percent = max(
+                        0.0,
+                        min(probability * 100.0, 100.0)
                     )
 
                     st.markdown(
-                           f"""
-                           <div style="
-                               margin-left: 25px;
-                               color: #91E6B8;
-                               font-weight: 700;
-                               font-size: 14px;
-                               margin-bottom: 4px;
-                           ">
-                               {probability * 100:.2f}%
-                           </div>
-                           """,
-                           unsafe_allow_html=True
+                        f'''
+<div class="probability-row">
+    <div class="probability-label">{safe_label}</div>
+    <div class="probability-track">
+        <div class="probability-fill" style="width: {probability_percent:.4f}%;"></div>
+    </div>
+    <div class="probability-number">{probability_percent:.2f}%</div>
+</div>
+''',
+                        unsafe_allow_html=True
                     )
-
-                    st.progress(probability)
 
 
             except Exception as error:
@@ -621,7 +595,7 @@ st.markdown(
     """
 <div class="footer">
 
-    Computer Vision Project
+    🌿 Powered by <span>MobileNetV2</span>
 
 <br>
 
