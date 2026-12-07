@@ -317,6 +317,10 @@ button[aria-label*="Copy"],
 button[title*="Copy"] {
     display: none !important;
 }
+/* Move probability section to the right */
+[data-testid="stProgress"] {
+    margin-left: 20px !important;
+}
 </style>
 """,
     unsafe_allow_html=True
