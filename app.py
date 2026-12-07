@@ -578,7 +578,7 @@ st.markdown(
     """
 <div class="footer">
 
-    🌿Computer Vision Project
+    Computer Vision Project
 
 <br>
 
