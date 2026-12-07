@@ -317,9 +317,8 @@ button[aria-label*="Copy"],
 button[title*="Copy"] {
     display: none !important;
 }
-/* Move probability percentage numbers only */
-[data-testid="stProgress"] > div > div > div {
-    margin-left: 80px !important;
+[data-testid="stProgress"] [data-testid="stProgressBarLabel"] {
+    transform: translateX(20px) !important;
 }
 </style>
 """,
