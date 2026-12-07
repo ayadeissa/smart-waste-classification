@@ -460,7 +460,7 @@ st.markdown(
 <p class="hero-description">
         A smarter way to identify waste.
         Upload an image and let artificial intelligence
-        help create a cleaner, greener planet.
+        help.
 </p>
 
 </div>
@@ -507,7 +507,7 @@ if uploaded_file is not None:
     st.write("")
 
     if st.button(
-        "🌱  Classify Image",
+        "♻️  Classify Image",
         type="primary",
         use_container_width=True
     ):
@@ -649,7 +649,7 @@ st.markdown(
     dedent("""
 <div class="footer">
 
-    ♻️ Powered by <span>MobileNetV2</span>
+    ♻️ Computer Vision Project
 
 <br>
 
