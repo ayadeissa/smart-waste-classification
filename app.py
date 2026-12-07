@@ -358,6 +358,19 @@ p, label, [data-testid="stMarkdownContainer"] {
         font-size: 25px;
     }
 }
+/* Hide Streamlit element toolbar */
+[data-testid="stElementToolbar"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Hide copy buttons */
+[data-testid="stCopyButton"],
+[data-testid="stCodeCopyButton"],
+button[aria-label*="Copy"],
+button[title*="Copy"] {
+    display: none !important;
+}
 </style>
 """,
     unsafe_allow_html=True
