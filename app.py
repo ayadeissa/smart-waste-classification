@@ -252,10 +252,30 @@ st.markdown(
     border-radius: 999px !important;
     overflow: hidden;
 }
-[data-testid="stProgress"] > div > div {
-    background: linear-gradient(90deg, #176B45, #48D597, #B9F8D7) !important;
+/* Fix progress bar width */
+[data-testid="stProgress"] {
+    width: 100% !important;
+    background: #123F2B !important;
     border-radius: 999px !important;
-    box-shadow: 0 0 12px rgba(72, 213, 151, 0.28);
+    overflow: hidden !important;
+}
+
+[data-testid="stProgress"] [data-testid="stProgressBar"] {
+    width: 100% !important;
+}
+
+[data-testid="stProgress"] [role="progressbar"] {
+    width: 100% !important;
+}
+
+[data-testid="stProgress"] [role="progressbar"] > div {
+    background: linear-gradient(
+        90deg,
+        #176B45,
+        #48D597,
+        #B9F8D7
+    ) !important;
+    border-radius: 999px !important;
 }
 
 h1, h2, h3, h4 {
