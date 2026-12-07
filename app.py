@@ -304,6 +304,10 @@ p, label, [data-testid="stMarkdownContainer"] {
         font-size: 25px;
     }
 }
+/* Hide Streamlit Copy Buttons */
+button[data-testid="stCopyButton"] {
+    display: none !important;
+}
 </style>
 """,
     unsafe_allow_html=True
