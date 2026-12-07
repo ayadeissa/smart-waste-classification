@@ -1,160 +1,96 @@
+import json
+from pathlib import Path
 
-CLASS_NAMES_PATH = (
-    Path(__file__).parent
-    / "class_names.json"
+import numpy as np
+import streamlit as st
+from PIL import Image
+from tensorflow.keras.models import load_model
+
+
+# =====================================================
+# PAGE CONFIG
+# =====================================================
+
+st.set_page_config(
+    page_title="Smart Waste Classification",
+    page_icon="🌿",
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
 
-@st.cache_resource
-def get_model():
-    return load_model(
-        MODEL_PATH,
-        compile=False
-    )
-
-
 # =====================================================
-# IMAGE PREPROCESSING
-# =====================================================
-
-def preprocess_image(
-    image,
-    target_size=(224, 224)
-):
-
-    image = image.convert("RGB")
-
-    image.thumbnail(target_size)
-
-    canvas = Image.new(
-        "RGB",
-        target_size,
-        (0, 0, 0)
-    )
-
-    x = (
-        target_size[0]
-        - image.width
-    ) // 2
-
-    y = (
-        target_size[1]
-        - image.height
-    ) // 2
-
-    canvas.paste(
-        image,
-        (x, y)
-    )
-
-    return np.asarray(
-        canvas,
-        dtype=np.float32
-    ) / 255.0
-
-
-# =====================================================
-# LOAD CLASS NAMES
-# =====================================================
-
-with open(
-    CLASS_NAMES_PATH,
-    "r",
-    encoding="utf-8"
-) as f:
-
-    class_names = json.load(f)
-
-
-# =====================================================
-# HERO SECTION
+# FOREST GREEN THEME + ANIMATIONS
 # =====================================================
 
 st.markdown(
     """
-<div class="hero">
+<style>
+:root {
+    --forest: #0B3D2E;
+    --forest-dark: #061B15;
+    --forest-deep: #020B08;
+    --forest-light: #176B45;
+    --neon-leaf: #48D597;
+    --leaf: #91E6B8;
+    --panel: rgba(10, 29, 22, 0.88);
+    --panel-soft: rgba(18, 48, 35, 0.72);
+    --text: #EAF7EF;
+    --muted: #A4BCAF;
+    --border: rgba(72, 213, 151, 0.22);
+}
 
-<div class="hero-badge">
-        🌿 Sustainable AI
-</div>
+.stApp {
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(28, 119, 75, 0.28), transparent 34%),
+        radial-gradient(ellipse at 88% 78%, rgba(21, 83, 54, 0.24), transparent 38%),
+        linear-gradient(145deg, var(--forest-deep), #071710 48%, #020806) !important;
+    color: var(--text) !important;
+    animation: backgroundPulse 12s ease-in-out infinite alternate;
+}
 
-<h1 class="hero-title">
-        Smart Waste<br>
-        <span>Classification</span>
-</h1>
+[data-testid="stHeader"] {
+    background: rgba(2, 11, 8, 0.35) !important;
+}
 
-<p class="hero-description">
-        A smarter way to identify waste.
-        Upload an image and let artificial intelligence
-        help create a cleaner, greener planet.
-</p>
+[data-testid="stToolbar"] {
+    right: 1rem;
+}
 
-</div>
-""",
-    unsafe_allow_html=True
-)
+.block-container {
+    max-width: 900px;
+    padding-top: 2.2rem;
+    padding-bottom: 2.5rem;
+}
 
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(72, 213, 151, 0.08); }
+    50% { box-shadow: 0 0 30px rgba(72, 213, 151, 0.2); }
+}
+@keyframes backgroundPulse {
+    from { filter: saturate(0.95); }
+    to { filter: saturate(1.12); }
+}
+@keyframes borderGlow {
+    0%, 100% { border-color: rgba(72, 213, 151, 0.22); }
+    50% { border-color: rgba(72, 213, 151, 0.55); }
+}
 
-# =====================================================
-# UPLOAD SECTION
-# =====================================================
-
-st.markdown(
-    '<div class="section-label">Upload your waste image</div>',
-    unsafe_allow_html=True
-)
-
-uploaded_file = st.file_uploader(
-    label="Choose an image",
-    type=[
-        "jpg",
-        "jpeg",
-        "png",
-        "webp"
-    ],
-    help="Supported formats: JPG, PNG, WEBP"
-)
-
-
-# =====================================================
-# CLASSIFICATION
-# =====================================================
-
-if uploaded_file is not None:
-
-    image = Image.open(uploaded_file)
-
-    st.image(
-        image,
-        caption="Uploaded image",
-        use_container_width=True
-    )
-
-    st.write("")
-
-    if st.button(
-        "🌱  Classify Image",
-        type="primary",
-        use_container_width=True
-    ):
-
-        with st.spinner(
-            "Analyzing your image..."
-        ):
-
-            try:
-
-                model = get_model()
-
-                input_array = preprocess_image(
-                    image
-                )
-
-                input_array = np.expand_dims(
-                    input_array,
-                    axis=0
-                )
-
-                probabilities = model.predict(
-                    input_array,
-                    verbose=0
+.hero {
+    text-align: center;
+    padding: 1.35rem 0 2.2rem;
+    animation: fadeUp 0.9s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-badge {
