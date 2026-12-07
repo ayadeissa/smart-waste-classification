@@ -568,10 +568,22 @@ if uploaded_file is not None:
                         f"**{label}**"
                     )
 
-                    st.progress(
-                        probability,
-                        text=f"{probability * 100:.2f}%"
+                    st.markdown(
+                           f"""
+                           <div style="
+                               margin-left: 25px;
+                               color: #91E6B8;
+                               font-weight: 700;
+                               font-size: 14px;
+                               margin-bottom: 4px;
+                           ">
+                               {probability * 100:.2f}%
+                           </div>
+                           """,
+                           unsafe_allow_html=True
                     )
+
+                    st.progress(probability)
 
 
             except Exception as error:
