@@ -319,7 +319,7 @@ button[title*="Copy"] {
 }
 /* Move probability percentage numbers only */
 [data-testid="stProgress"] > div > div > div {
-    margin-left: 20px !important;
+    margin-left: 30px !important;
 }
 </style>
 """,
