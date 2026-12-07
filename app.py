@@ -318,7 +318,7 @@ button[title*="Copy"] {
     display: none !important;
 }
 [data-testid="stProgress"] [data-testid="stProgressBarLabel"] {
-    transform: translateX(20px) !important;
+    transform: translateX(100px) !important;
 }
 </style>
 """,
