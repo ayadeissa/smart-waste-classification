@@ -34,11 +34,7 @@ st.markdown("""
 }
 </style>
 
-<div class="main-title">
-    <span>Smart Waste</span>
-    <span>Classification</span>
-</div>
-""", unsafe_allow_html=True)
+
 
 # =====================================================
 # FOREST GREEN THEME + ANIMATIONS
